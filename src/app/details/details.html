@@ -1,0 +1,15 @@
+<div class="container mt-4" *ngIf="weatherData">
+  <h2> Country: {{ weatherData.location.country }}</h2>  
+  <h2> City: {{ weatherData.location.name }} </h2>
+  
+  <p>Temperature: {{ weatherData.current.temperature }} °C</p>
+  <p>Feels Like: {{ weatherData.current.feelslike }} °C</p>
+  <p>Wind Speed: {{ weatherData.current.wind_speed }} km/h</p>
+  <p>Humidity: {{ weatherData.current.humidity }}%</p>
+  <p>Weather: {{ weatherData.current.weather_descriptions[0] }}</p>
+  <p> Sunrise at: {{ weatherData.current.astro.sunrise}}</p>
+  <p> Sunset at: {{ weatherData.current.astro.sunset}}</p>
+  <img [src]="weatherData.current.weather_icons[0]" alt="icon" width="100"/>
+  <br>
+  <a routerLink="/saved-cities" class="btn btn-primary mt-3">← Back</a>
+</div>

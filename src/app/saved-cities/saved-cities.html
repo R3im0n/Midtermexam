@@ -1,0 +1,30 @@
+<div class="container mt-4">
+  <h2>Saved Cities</h2>
+  <table *ngIf="savedCities.length; else noCities" class="table table-striped">
+    <thead>
+      <tr>
+        <th>City</th>
+        <th>Temperature (°C)</th>
+        <th>Weather Description</th>
+        <th></th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let city of savedCities; let i = index">
+        <td>{{ city.location.name }}</td>
+        <td>{{ city.current.temperature }}</td>
+        <td>{{ city.current.weather_descriptions[0] }} </td>
+        <td><img [src]="city.current.weather_icons[0]" alt="Weather icon" /></td>
+        <td><button class="btn btn-danger" (click)="removeCity(i)"> Delete </button> </td>
+        
+      </tr>
+    </tbody>
+  </table>
+
+  <a routerLink="/" class="btn btn-primary mb-3">← Back to Home</a>
+
+  <ng-template #noCities>
+    <div class="alert alert-info">Empty</div>
+  </ng-template>
+</div>
